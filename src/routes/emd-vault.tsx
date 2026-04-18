@@ -9,6 +9,19 @@ import {
 
 export const Route = createFileRoute('/emd-vault')({
   component: EmdVaultPage,
+  head: () => ({
+    meta: [
+      { title: 'EMD Vault — Earnest Money Deposit Funding for Wholesalers | Flip the Contract' },
+      { name: 'description', content: 'Request earnest money deposit (EMD) funding for your wholesale deals. Get your EMD wired directly to title companies so you can lock up more properties without tying up your own capital.' },
+      { name: 'keywords', content: 'earnest money deposit funding, EMD wholesale, EMD loan, wholesale real estate funding, earnest money wire, transactional funding, real estate EMD' },
+      { property: 'og:title', content: 'EMD Vault — Earnest Money Deposit Funding | Flip the Contract' },
+      { property: 'og:description', content: 'Fund earnest money deposits for your wholesale deals. Wired straight to title companies to lock up more contracts.' },
+      { property: 'og:type', content: 'website' },
+      { name: 'twitter:card', content: 'summary_large_image' },
+      { name: 'twitter:title', content: 'EMD Vault | Flip the Contract' },
+      { name: 'twitter:description', content: 'Earnest money deposit funding for wholesale investors — wired directly to title companies.' },
+    ],
+  }),
 })
 
 /* ─── Types ─── */

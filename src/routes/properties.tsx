@@ -185,6 +185,19 @@ function getExampleProperties(): PropertyPost[] {
 
 export const Route = createFileRoute('/properties')({
   component: PropertiesBoard,
+  head: () => ({
+    meta: [
+      { title: 'Properties Board — Live Wholesale Deals & Off-Market Listings | Flip the Contract' },
+      { name: 'description', content: 'Browse live wholesale deals from verified investors nationwide. See contract prices, ARV, repair estimates, and contact info for off-market properties, or post your own deal.' },
+      { name: 'keywords', content: 'wholesale properties for sale, off-market real estate deals, wholesale listings, investor properties, assignment deals, off-market properties, cash flow properties' },
+      { property: 'og:title', content: 'Properties Board — Live Wholesale Deals | Flip the Contract' },
+      { property: 'og:description', content: 'Browse and post off-market wholesale deals with ARV, repair estimates, and direct investor contacts.' },
+      { property: 'og:type', content: 'website' },
+      { name: 'twitter:card', content: 'summary_large_image' },
+      { name: 'twitter:title', content: 'Properties Board | Flip the Contract' },
+      { name: 'twitter:description', content: 'Live wholesale deals and off-market listings from vetted investors nationwide.' },
+    ],
+  }),
 })
 
 /* ── Countdown Timer ── */

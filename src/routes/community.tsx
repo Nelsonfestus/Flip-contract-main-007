@@ -18,6 +18,19 @@ interface CommunityPost {
 
 export const Route = createFileRoute('/community')({
   component: CommunityPage,
+  head: () => ({
+    meta: [
+      { title: 'Community — Ask Questions & Share Deal Wins | Flip the Contract' },
+      { name: 'description', content: 'Join the Flip the Contract community. Ask questions, get answers from experienced wholesalers, and celebrate deal closings with investors nationwide.' },
+      { name: 'keywords', content: 'wholesale real estate community, real estate investor forum, wholesale Q&A, deal closing stories, real estate mentorship, investor community' },
+      { property: 'og:title', content: 'Community — Wholesale Real Estate Forum | Flip the Contract' },
+      { property: 'og:description', content: 'Ask questions, learn from experienced wholesalers, and share your deal wins with an active community of investors.' },
+      { property: 'og:type', content: 'website' },
+      { name: 'twitter:card', content: 'summary_large_image' },
+      { name: 'twitter:title', content: 'Community | Flip the Contract' },
+      { name: 'twitter:description', content: 'Questions, answers, and deal wins from wholesale investors nationwide.' },
+    ],
+  }),
 })
 
 function timeAgo(dateStr: string): string {

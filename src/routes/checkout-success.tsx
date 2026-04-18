@@ -7,6 +7,7 @@ export const Route = createFileRoute('/checkout-success')({
   head: () => ({
     meta: [
       { title: 'Payment Successful — Flip the Contract' },
+      { name: 'description', content: 'Your payment was successful. Welcome to Flip the Contract — unlocking access to all 21 sections of wholesale real estate tools.' },
       { name: 'robots', content: 'noindex, nofollow' },
     ],
   }),

@@ -5,7 +5,10 @@ import { Lock, Users, DollarSign, Eye, BarChart3, LogOut, ShieldCheck, UserX, Us
 export const Route = createFileRoute('/ftc-admin')({
   component: AdminPage,
   head: () => ({
-    meta: [{ name: 'robots', content: 'noindex, nofollow' }],
+    meta: [
+      { title: 'Admin — Flip the Contract' },
+      { name: 'robots', content: 'noindex, nofollow' },
+    ],
   }),
 })
 

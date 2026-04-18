@@ -9,6 +9,13 @@ import { supabase } from '../lib/supabase'
 
 export const Route = createFileRoute('/settings')({
   component: SettingsPage,
+  head: () => ({
+    meta: [
+      { title: 'Account Settings — Flip the Contract' },
+      { name: 'description', content: 'Manage your Flip the Contract account, subscription, billing, password, and profile settings.' },
+      { name: 'robots', content: 'noindex, nofollow' },
+    ],
+  }),
 })
 
 

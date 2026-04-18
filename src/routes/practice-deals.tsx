@@ -7,6 +7,19 @@ import ScriptCoach from '../components/sections/ScriptCoach'
 
 export const Route = createFileRoute('/practice-deals')({
   component: PracticeDealsPage,
+  head: () => ({
+    meta: [
+      { title: 'Practice Deals — Wholesale Deal Simulator & Script Coach | Flip the Contract' },
+      { name: 'description', content: 'Practice every part of the wholesale process risk-free — simulate leads, run numbers, write contracts, find buyers, and close. Includes AI-powered script coach for cold call training.' },
+      { name: 'keywords', content: 'wholesale real estate simulator, deal practice game, wholesale training, cold call script coach, real estate investing practice, risk-free wholesale training' },
+      { property: 'og:title', content: 'Practice Deals — Wholesale Simulator | Flip the Contract' },
+      { property: 'og:description', content: 'Simulate the entire wholesale process — find leads, write contracts, find buyers, and close — without risking real money.' },
+      { property: 'og:type', content: 'website' },
+      { name: 'twitter:card', content: 'summary_large_image' },
+      { name: 'twitter:title', content: 'Practice Deals | Flip the Contract' },
+      { name: 'twitter:description', content: 'A wholesale real estate simulator and AI script coach for stress-free training.' },
+    ],
+  }),
 })
 
 const TABS = [
