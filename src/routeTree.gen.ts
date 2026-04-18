@@ -31,6 +31,22 @@ import { Route as CheckoutSuccessRouteImport } from './routes/checkout-success'
 import { Route as BuyersRouteImport } from './routes/buyers'
 import { Route as AppRouteImport } from './routes/app'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as CrmIndexRouteImport } from './routes/crm/index'
+import { Route as CrmTasksRouteImport } from './routes/crm/tasks'
+import { Route as CrmSentRouteImport } from './routes/crm/sent'
+import { Route as CrmReportsRouteImport } from './routes/crm/reports'
+import { Route as CrmPipelineRouteImport } from './routes/crm/pipeline'
+import { Route as CrmOffersRouteImport } from './routes/crm/offers'
+import { Route as CrmLeadsRouteImport } from './routes/crm/leads'
+import { Route as CrmLeadPipelineRouteImport } from './routes/crm/lead-pipeline'
+import { Route as CrmLeadImporterRouteImport } from './routes/crm/lead-importer'
+import { Route as CrmDealTrackerRouteImport } from './routes/crm/deal-tracker'
+import { Route as CrmDealScoreRouteImport } from './routes/crm/deal-score'
+import { Route as CrmDealMakerRouteImport } from './routes/crm/deal-maker'
+import { Route as CrmDashboardRouteImport } from './routes/crm/dashboard'
+import { Route as CrmContactsRouteImport } from './routes/crm/contacts'
+import { Route as CrmActivityFeedRouteImport } from './routes/crm/activity-feed'
+import { Route as CrmActivitiesRouteImport } from './routes/crm/activities'
 
 const ToolsRoute = ToolsRouteImport.update({
   id: '/tools',
@@ -142,6 +158,86 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CrmIndexRoute = CrmIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => CrmRoute,
+} as any)
+const CrmTasksRoute = CrmTasksRouteImport.update({
+  id: '/tasks',
+  path: '/tasks',
+  getParentRoute: () => CrmRoute,
+} as any)
+const CrmSentRoute = CrmSentRouteImport.update({
+  id: '/sent',
+  path: '/sent',
+  getParentRoute: () => CrmRoute,
+} as any)
+const CrmReportsRoute = CrmReportsRouteImport.update({
+  id: '/reports',
+  path: '/reports',
+  getParentRoute: () => CrmRoute,
+} as any)
+const CrmPipelineRoute = CrmPipelineRouteImport.update({
+  id: '/pipeline',
+  path: '/pipeline',
+  getParentRoute: () => CrmRoute,
+} as any)
+const CrmOffersRoute = CrmOffersRouteImport.update({
+  id: '/offers',
+  path: '/offers',
+  getParentRoute: () => CrmRoute,
+} as any)
+const CrmLeadsRoute = CrmLeadsRouteImport.update({
+  id: '/leads',
+  path: '/leads',
+  getParentRoute: () => CrmRoute,
+} as any)
+const CrmLeadPipelineRoute = CrmLeadPipelineRouteImport.update({
+  id: '/lead-pipeline',
+  path: '/lead-pipeline',
+  getParentRoute: () => CrmRoute,
+} as any)
+const CrmLeadImporterRoute = CrmLeadImporterRouteImport.update({
+  id: '/lead-importer',
+  path: '/lead-importer',
+  getParentRoute: () => CrmRoute,
+} as any)
+const CrmDealTrackerRoute = CrmDealTrackerRouteImport.update({
+  id: '/deal-tracker',
+  path: '/deal-tracker',
+  getParentRoute: () => CrmRoute,
+} as any)
+const CrmDealScoreRoute = CrmDealScoreRouteImport.update({
+  id: '/deal-score',
+  path: '/deal-score',
+  getParentRoute: () => CrmRoute,
+} as any)
+const CrmDealMakerRoute = CrmDealMakerRouteImport.update({
+  id: '/deal-maker',
+  path: '/deal-maker',
+  getParentRoute: () => CrmRoute,
+} as any)
+const CrmDashboardRoute = CrmDashboardRouteImport.update({
+  id: '/dashboard',
+  path: '/dashboard',
+  getParentRoute: () => CrmRoute,
+} as any)
+const CrmContactsRoute = CrmContactsRouteImport.update({
+  id: '/contacts',
+  path: '/contacts',
+  getParentRoute: () => CrmRoute,
+} as any)
+const CrmActivityFeedRoute = CrmActivityFeedRouteImport.update({
+  id: '/activity-feed',
+  path: '/activity-feed',
+  getParentRoute: () => CrmRoute,
+} as any)
+const CrmActivitiesRoute = CrmActivitiesRouteImport.update({
+  id: '/activities',
+  path: '/activities',
+  getParentRoute: () => CrmRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -151,7 +247,7 @@ export interface FileRoutesByFullPath {
   '/community': typeof CommunityRoute
   '/contact': typeof ContactRoute
   '/contracts-legal': typeof ContractsLegalRoute
-  '/crm': typeof CrmRoute
+  '/crm': typeof CrmRouteWithChildren
   '/deals': typeof DealsRoute
   '/emd-vault': typeof EmdVaultRoute
   '/faq': typeof FaqRoute
@@ -166,6 +262,22 @@ export interface FileRoutesByFullPath {
   '/signup': typeof SignupRoute
   '/terms': typeof TermsRoute
   '/tools': typeof ToolsRoute
+  '/crm/activities': typeof CrmActivitiesRoute
+  '/crm/activity-feed': typeof CrmActivityFeedRoute
+  '/crm/contacts': typeof CrmContactsRoute
+  '/crm/dashboard': typeof CrmDashboardRoute
+  '/crm/deal-maker': typeof CrmDealMakerRoute
+  '/crm/deal-score': typeof CrmDealScoreRoute
+  '/crm/deal-tracker': typeof CrmDealTrackerRoute
+  '/crm/lead-importer': typeof CrmLeadImporterRoute
+  '/crm/lead-pipeline': typeof CrmLeadPipelineRoute
+  '/crm/leads': typeof CrmLeadsRoute
+  '/crm/offers': typeof CrmOffersRoute
+  '/crm/pipeline': typeof CrmPipelineRoute
+  '/crm/reports': typeof CrmReportsRoute
+  '/crm/sent': typeof CrmSentRoute
+  '/crm/tasks': typeof CrmTasksRoute
+  '/crm/': typeof CrmIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -175,7 +287,6 @@ export interface FileRoutesByTo {
   '/community': typeof CommunityRoute
   '/contact': typeof ContactRoute
   '/contracts-legal': typeof ContractsLegalRoute
-  '/crm': typeof CrmRoute
   '/deals': typeof DealsRoute
   '/emd-vault': typeof EmdVaultRoute
   '/faq': typeof FaqRoute
@@ -190,6 +301,22 @@ export interface FileRoutesByTo {
   '/signup': typeof SignupRoute
   '/terms': typeof TermsRoute
   '/tools': typeof ToolsRoute
+  '/crm/activities': typeof CrmActivitiesRoute
+  '/crm/activity-feed': typeof CrmActivityFeedRoute
+  '/crm/contacts': typeof CrmContactsRoute
+  '/crm/dashboard': typeof CrmDashboardRoute
+  '/crm/deal-maker': typeof CrmDealMakerRoute
+  '/crm/deal-score': typeof CrmDealScoreRoute
+  '/crm/deal-tracker': typeof CrmDealTrackerRoute
+  '/crm/lead-importer': typeof CrmLeadImporterRoute
+  '/crm/lead-pipeline': typeof CrmLeadPipelineRoute
+  '/crm/leads': typeof CrmLeadsRoute
+  '/crm/offers': typeof CrmOffersRoute
+  '/crm/pipeline': typeof CrmPipelineRoute
+  '/crm/reports': typeof CrmReportsRoute
+  '/crm/sent': typeof CrmSentRoute
+  '/crm/tasks': typeof CrmTasksRoute
+  '/crm': typeof CrmIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -200,7 +327,7 @@ export interface FileRoutesById {
   '/community': typeof CommunityRoute
   '/contact': typeof ContactRoute
   '/contracts-legal': typeof ContractsLegalRoute
-  '/crm': typeof CrmRoute
+  '/crm': typeof CrmRouteWithChildren
   '/deals': typeof DealsRoute
   '/emd-vault': typeof EmdVaultRoute
   '/faq': typeof FaqRoute
@@ -215,6 +342,22 @@ export interface FileRoutesById {
   '/signup': typeof SignupRoute
   '/terms': typeof TermsRoute
   '/tools': typeof ToolsRoute
+  '/crm/activities': typeof CrmActivitiesRoute
+  '/crm/activity-feed': typeof CrmActivityFeedRoute
+  '/crm/contacts': typeof CrmContactsRoute
+  '/crm/dashboard': typeof CrmDashboardRoute
+  '/crm/deal-maker': typeof CrmDealMakerRoute
+  '/crm/deal-score': typeof CrmDealScoreRoute
+  '/crm/deal-tracker': typeof CrmDealTrackerRoute
+  '/crm/lead-importer': typeof CrmLeadImporterRoute
+  '/crm/lead-pipeline': typeof CrmLeadPipelineRoute
+  '/crm/leads': typeof CrmLeadsRoute
+  '/crm/offers': typeof CrmOffersRoute
+  '/crm/pipeline': typeof CrmPipelineRoute
+  '/crm/reports': typeof CrmReportsRoute
+  '/crm/sent': typeof CrmSentRoute
+  '/crm/tasks': typeof CrmTasksRoute
+  '/crm/': typeof CrmIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -241,6 +384,22 @@ export interface FileRouteTypes {
     | '/signup'
     | '/terms'
     | '/tools'
+    | '/crm/activities'
+    | '/crm/activity-feed'
+    | '/crm/contacts'
+    | '/crm/dashboard'
+    | '/crm/deal-maker'
+    | '/crm/deal-score'
+    | '/crm/deal-tracker'
+    | '/crm/lead-importer'
+    | '/crm/lead-pipeline'
+    | '/crm/leads'
+    | '/crm/offers'
+    | '/crm/pipeline'
+    | '/crm/reports'
+    | '/crm/sent'
+    | '/crm/tasks'
+    | '/crm/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -250,7 +409,6 @@ export interface FileRouteTypes {
     | '/community'
     | '/contact'
     | '/contracts-legal'
-    | '/crm'
     | '/deals'
     | '/emd-vault'
     | '/faq'
@@ -265,6 +423,22 @@ export interface FileRouteTypes {
     | '/signup'
     | '/terms'
     | '/tools'
+    | '/crm/activities'
+    | '/crm/activity-feed'
+    | '/crm/contacts'
+    | '/crm/dashboard'
+    | '/crm/deal-maker'
+    | '/crm/deal-score'
+    | '/crm/deal-tracker'
+    | '/crm/lead-importer'
+    | '/crm/lead-pipeline'
+    | '/crm/leads'
+    | '/crm/offers'
+    | '/crm/pipeline'
+    | '/crm/reports'
+    | '/crm/sent'
+    | '/crm/tasks'
+    | '/crm'
   id:
     | '__root__'
     | '/'
@@ -289,6 +463,22 @@ export interface FileRouteTypes {
     | '/signup'
     | '/terms'
     | '/tools'
+    | '/crm/activities'
+    | '/crm/activity-feed'
+    | '/crm/contacts'
+    | '/crm/dashboard'
+    | '/crm/deal-maker'
+    | '/crm/deal-score'
+    | '/crm/deal-tracker'
+    | '/crm/lead-importer'
+    | '/crm/lead-pipeline'
+    | '/crm/leads'
+    | '/crm/offers'
+    | '/crm/pipeline'
+    | '/crm/reports'
+    | '/crm/sent'
+    | '/crm/tasks'
+    | '/crm/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -299,7 +489,7 @@ export interface RootRouteChildren {
   CommunityRoute: typeof CommunityRoute
   ContactRoute: typeof ContactRoute
   ContractsLegalRoute: typeof ContractsLegalRoute
-  CrmRoute: typeof CrmRoute
+  CrmRoute: typeof CrmRouteWithChildren
   DealsRoute: typeof DealsRoute
   EmdVaultRoute: typeof EmdVaultRoute
   FaqRoute: typeof FaqRoute
@@ -472,8 +662,160 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/crm/': {
+      id: '/crm/'
+      path: '/'
+      fullPath: '/crm/'
+      preLoaderRoute: typeof CrmIndexRouteImport
+      parentRoute: typeof CrmRoute
+    }
+    '/crm/tasks': {
+      id: '/crm/tasks'
+      path: '/tasks'
+      fullPath: '/crm/tasks'
+      preLoaderRoute: typeof CrmTasksRouteImport
+      parentRoute: typeof CrmRoute
+    }
+    '/crm/sent': {
+      id: '/crm/sent'
+      path: '/sent'
+      fullPath: '/crm/sent'
+      preLoaderRoute: typeof CrmSentRouteImport
+      parentRoute: typeof CrmRoute
+    }
+    '/crm/reports': {
+      id: '/crm/reports'
+      path: '/reports'
+      fullPath: '/crm/reports'
+      preLoaderRoute: typeof CrmReportsRouteImport
+      parentRoute: typeof CrmRoute
+    }
+    '/crm/pipeline': {
+      id: '/crm/pipeline'
+      path: '/pipeline'
+      fullPath: '/crm/pipeline'
+      preLoaderRoute: typeof CrmPipelineRouteImport
+      parentRoute: typeof CrmRoute
+    }
+    '/crm/offers': {
+      id: '/crm/offers'
+      path: '/offers'
+      fullPath: '/crm/offers'
+      preLoaderRoute: typeof CrmOffersRouteImport
+      parentRoute: typeof CrmRoute
+    }
+    '/crm/leads': {
+      id: '/crm/leads'
+      path: '/leads'
+      fullPath: '/crm/leads'
+      preLoaderRoute: typeof CrmLeadsRouteImport
+      parentRoute: typeof CrmRoute
+    }
+    '/crm/lead-pipeline': {
+      id: '/crm/lead-pipeline'
+      path: '/lead-pipeline'
+      fullPath: '/crm/lead-pipeline'
+      preLoaderRoute: typeof CrmLeadPipelineRouteImport
+      parentRoute: typeof CrmRoute
+    }
+    '/crm/lead-importer': {
+      id: '/crm/lead-importer'
+      path: '/lead-importer'
+      fullPath: '/crm/lead-importer'
+      preLoaderRoute: typeof CrmLeadImporterRouteImport
+      parentRoute: typeof CrmRoute
+    }
+    '/crm/deal-tracker': {
+      id: '/crm/deal-tracker'
+      path: '/deal-tracker'
+      fullPath: '/crm/deal-tracker'
+      preLoaderRoute: typeof CrmDealTrackerRouteImport
+      parentRoute: typeof CrmRoute
+    }
+    '/crm/deal-score': {
+      id: '/crm/deal-score'
+      path: '/deal-score'
+      fullPath: '/crm/deal-score'
+      preLoaderRoute: typeof CrmDealScoreRouteImport
+      parentRoute: typeof CrmRoute
+    }
+    '/crm/deal-maker': {
+      id: '/crm/deal-maker'
+      path: '/deal-maker'
+      fullPath: '/crm/deal-maker'
+      preLoaderRoute: typeof CrmDealMakerRouteImport
+      parentRoute: typeof CrmRoute
+    }
+    '/crm/dashboard': {
+      id: '/crm/dashboard'
+      path: '/dashboard'
+      fullPath: '/crm/dashboard'
+      preLoaderRoute: typeof CrmDashboardRouteImport
+      parentRoute: typeof CrmRoute
+    }
+    '/crm/contacts': {
+      id: '/crm/contacts'
+      path: '/contacts'
+      fullPath: '/crm/contacts'
+      preLoaderRoute: typeof CrmContactsRouteImport
+      parentRoute: typeof CrmRoute
+    }
+    '/crm/activity-feed': {
+      id: '/crm/activity-feed'
+      path: '/activity-feed'
+      fullPath: '/crm/activity-feed'
+      preLoaderRoute: typeof CrmActivityFeedRouteImport
+      parentRoute: typeof CrmRoute
+    }
+    '/crm/activities': {
+      id: '/crm/activities'
+      path: '/activities'
+      fullPath: '/crm/activities'
+      preLoaderRoute: typeof CrmActivitiesRouteImport
+      parentRoute: typeof CrmRoute
+    }
   }
 }
+
+interface CrmRouteChildren {
+  CrmActivitiesRoute: typeof CrmActivitiesRoute
+  CrmActivityFeedRoute: typeof CrmActivityFeedRoute
+  CrmContactsRoute: typeof CrmContactsRoute
+  CrmDashboardRoute: typeof CrmDashboardRoute
+  CrmDealMakerRoute: typeof CrmDealMakerRoute
+  CrmDealScoreRoute: typeof CrmDealScoreRoute
+  CrmDealTrackerRoute: typeof CrmDealTrackerRoute
+  CrmLeadImporterRoute: typeof CrmLeadImporterRoute
+  CrmLeadPipelineRoute: typeof CrmLeadPipelineRoute
+  CrmLeadsRoute: typeof CrmLeadsRoute
+  CrmOffersRoute: typeof CrmOffersRoute
+  CrmPipelineRoute: typeof CrmPipelineRoute
+  CrmReportsRoute: typeof CrmReportsRoute
+  CrmSentRoute: typeof CrmSentRoute
+  CrmTasksRoute: typeof CrmTasksRoute
+  CrmIndexRoute: typeof CrmIndexRoute
+}
+
+const CrmRouteChildren: CrmRouteChildren = {
+  CrmActivitiesRoute: CrmActivitiesRoute,
+  CrmActivityFeedRoute: CrmActivityFeedRoute,
+  CrmContactsRoute: CrmContactsRoute,
+  CrmDashboardRoute: CrmDashboardRoute,
+  CrmDealMakerRoute: CrmDealMakerRoute,
+  CrmDealScoreRoute: CrmDealScoreRoute,
+  CrmDealTrackerRoute: CrmDealTrackerRoute,
+  CrmLeadImporterRoute: CrmLeadImporterRoute,
+  CrmLeadPipelineRoute: CrmLeadPipelineRoute,
+  CrmLeadsRoute: CrmLeadsRoute,
+  CrmOffersRoute: CrmOffersRoute,
+  CrmPipelineRoute: CrmPipelineRoute,
+  CrmReportsRoute: CrmReportsRoute,
+  CrmSentRoute: CrmSentRoute,
+  CrmTasksRoute: CrmTasksRoute,
+  CrmIndexRoute: CrmIndexRoute,
+}
+
+const CrmRouteWithChildren = CrmRoute._addFileChildren(CrmRouteChildren)
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
@@ -483,7 +825,7 @@ const rootRouteChildren: RootRouteChildren = {
   CommunityRoute: CommunityRoute,
   ContactRoute: ContactRoute,
   ContractsLegalRoute: ContractsLegalRoute,
-  CrmRoute: CrmRoute,
+  CrmRoute: CrmRouteWithChildren,
   DealsRoute: DealsRoute,
   EmdVaultRoute: EmdVaultRoute,
   FaqRoute: FaqRoute,
@@ -502,12 +844,3 @@ const rootRouteChildren: RootRouteChildren = {
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
-
-import type { getRouter } from './router.tsx'
-import type { createStart } from '@tanstack/react-start'
-declare module '@tanstack/react-start' {
-  interface Register {
-    ssr: true
-    router: Awaited<ReturnType<typeof getRouter>>
-  }
-}
