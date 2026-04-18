@@ -2,7 +2,7 @@ import { createFileRoute, Link, useRouter } from '@tanstack/react-router'
 import { useState, useEffect, useCallback, useRef } from 'react'
 import {
   Users, FileText, Send, LayoutDashboard, Plus, Trash2, Edit3, X, Save,
-  LogIn, LogOut, UserPlus, ChevronLeft, Search, Phone, Mail, MapPin,
+  LogIn, UserPlus, ChevronLeft, Search, Phone, Mail, MapPin,
   DollarSign, AlertCircle, Loader2, Eye, ChevronDown, ChevronRight,
   Kanban, GripVertical, ArrowRight, Target, Menu, PanelLeftClose,
   ClipboardList, PhoneCall, Video, StickyNote,
@@ -10,7 +10,7 @@ import {
   CheckCircle2, XCircle, AlertTriangle, ArrowUpRight, Download,
   ListTodo, CalendarDays, ContactIcon, Building2, BarChart3,
   TrendingUp, Upload, DownloadCloud, CheckSquare, Square,
-  Flag, CircleDot, Filter, Hash, Activity, Printer, Zap, Shield
+  Flag, CircleDot, Filter, Hash, Activity, Printer, Zap, Shield, Home
 } from 'lucide-react'
 import { supabase } from '../lib/supabase'
 import LeadPipeline from '../components/sections/LeadPipeline'
@@ -473,13 +473,6 @@ function CrmPage() {
     } finally {
       setAuthSubmitting(false)
     }
-  }
-
-  async function handleLogout() {
-    await supabase.auth.signOut()
-    setUser(null)
-    setItems([])
-    setTab('dashboard')
   }
 
   /* ---- Demo mode ---- */
@@ -1913,7 +1906,6 @@ function CrmPage() {
               to={from as '/'}
               onClick={() => {
                 if (demoMode) exitDemo()
-                else handleLogout()
               }}
               className="crm-back-to-hub-btn"
               style={{
@@ -1922,7 +1914,7 @@ function CrmPage() {
                 fontFamily: "'DM Sans', sans-serif", fontSize: 13, transition: 'all 0.2s', textDecoration: 'none'
               }}
             >
-              <LogOut size={14} /> <span className="crm-logout-text">{demoMode ? 'Back to Hub' : 'Logout'}</span>
+              <Home size={14} /> <span className="crm-logout-text">Back to Hub</span>
             </Link>
           </div>
         </div>
