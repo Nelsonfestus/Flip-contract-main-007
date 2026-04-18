@@ -5962,3 +5962,112 @@ h1, h2, h3, h4, h5, h6, p, span, div {
     display: none !important;
   }
 }
+
+/* ==================================================================== */
+/* Contract Engine — split-screen live preview                          */
+/* ==================================================================== */
+.ce-split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  align-items: start;
+}
+.ce-preview-panel {
+  position: sticky;
+  top: 80px;
+  max-height: calc(100dvh - 100px);
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+.ce-paper {
+  background: linear-gradient(180deg, #fdfaf4 0%, #f4efe4 100%);
+  color: #1a1a1a;
+  border: 1px solid #c8bda8;
+  border-radius: 10px;
+  padding: 28px 32px;
+  box-shadow:
+    0 18px 40px rgba(0,0,0,0.4),
+    0 2px 8px rgba(0,0,0,0.2),
+    inset 0 0 0 1px rgba(255,255,255,0.5);
+  overflow-y: auto;
+  flex: 1;
+  min-height: 400px;
+  position: relative;
+}
+.ce-paper::before {
+  content: '';
+  position: absolute;
+  inset: 10px;
+  border: 1px dashed rgba(0,0,0,0.08);
+  border-radius: 6px;
+  pointer-events: none;
+}
+
+/* Coral flash animation on field fill */
+@keyframes ce-coral-flash {
+  0% {
+    box-shadow: 0 0 0 0 rgba(244,126,95,0.0);
+    border-color: var(--color-border);
+  }
+  30% {
+    box-shadow: 0 0 0 6px rgba(244,126,95,0.25);
+    border-color: #ff7e5f;
+    background: rgba(244,126,95,0.12);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(244,126,95,0.0);
+    border-color: var(--color-border);
+  }
+}
+.field-flash {
+  animation: ce-coral-flash 500ms ease-out;
+}
+
+/* Responsive: stack on mobile */
+@media (max-width: 900px) {
+  .ce-split {
+    grid-template-columns: 1fr;
+  }
+  .ce-preview-panel {
+    position: relative;
+    top: 0;
+    max-height: none;
+  }
+  .ce-paper {
+    max-height: 70vh;
+    padding: 22px 20px;
+  }
+}
+
+/* Print: paper only, fill the page */
+@media print {
+  .ce-split {
+    display: block !important;
+  }
+  .ce-form-panel {
+    display: none !important;
+  }
+  .ce-preview-panel {
+    position: static !important;
+    max-height: none !important;
+  }
+  .ce-paper {
+    background: #fff !important;
+    color: #000 !important;
+    border: none !important;
+    border-radius: 0 !important;
+    padding: 0 !important;
+    box-shadow: none !important;
+    overflow: visible !important;
+    max-height: none !important;
+  }
+  .ce-paper::before {
+    display: none !important;
+  }
+  .ce-paper pre {
+    font-size: 10.5pt !important;
+    line-height: 1.55 !important;
+    color: #000 !important;
+  }
+}

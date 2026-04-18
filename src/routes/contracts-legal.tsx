@@ -1,17 +1,19 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { useState } from 'react'
-import { FileText, XCircle, Handshake, Scale } from 'lucide-react'
+import { FileText, XCircle, Handshake, Scale, Wand2 } from 'lucide-react'
 import SectionLayout from '../components/SectionLayout'
 import ContractTemplates from '../components/sections/ContractTemplates'
 import CancellationContracts from '../components/sections/CancellationContracts'
 import JVResources from '../components/sections/JVResources'
 import StateLaws from '../components/sections/StateLaws'
+import ContractEngine from '../components/sections/ContractEngine'
 
 export const Route = createFileRoute('/contracts-legal')({
   component: ContractsLegalPage,
 })
 
 const TABS = [
+  { id: 'engine', label: 'Contract Engine', icon: Wand2 },
   { id: 'contracts', label: 'Contract Templates', icon: FileText },
   { id: 'cancellation', label: 'Cancellation Contracts', icon: XCircle },
   { id: 'jv', label: 'JV Resources', icon: Handshake },
@@ -19,7 +21,7 @@ const TABS = [
 ]
 
 function ContractsLegalPage() {
-  const [activeTab, setActiveTab] = useState('contracts')
+  const [activeTab, setActiveTab] = useState('engine')
 
   return (
     <SectionLayout
@@ -31,6 +33,7 @@ function ContractsLegalPage() {
       activeTab={activeTab}
       onTabChange={setActiveTab}
     >
+      {activeTab === 'engine' && <ContractEngine />}
       {activeTab === 'contracts' && <ContractTemplates />}
       {activeTab === 'cancellation' && <CancellationContracts />}
       {activeTab === 'jv' && <JVResources />}
