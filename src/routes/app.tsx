@@ -9,6 +9,19 @@ import { DemoBookingForm } from '../components/DemoBookingForm'
 
 export const Route = createFileRoute('/app')({
   component: HubPage,
+  head: () => ({
+    meta: [
+      { title: 'Member Hub — All Wholesale Tools in One Place | Flip the Contract' },
+      { name: 'description', content: 'Your member hub: access 21 sections of wholesale real estate tools — contracts, buyer lists, CRM, calculators, marketing templates, funding sources, and more.' },
+      { property: 'og:title', content: 'Member Hub | Flip the Contract' },
+      { property: 'og:description', content: 'One place to access every wholesale real estate tool — contracts, buyers, CRM, calculators, and marketing.' },
+      { property: 'og:type', content: 'website' },
+      { name: 'twitter:card', content: 'summary_large_image' },
+      { name: 'twitter:title', content: 'Member Hub | Flip the Contract' },
+      { name: 'twitter:description', content: 'Every wholesale tool in one dashboard — contracts, buyers, calculators, CRM, and more.' },
+      { name: 'robots', content: 'noindex, follow' },
+    ],
+  }),
 })
 
 // MLP category cards

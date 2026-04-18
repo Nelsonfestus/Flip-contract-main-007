@@ -8,6 +8,19 @@ import { supabase } from '../lib/supabase'
 
 export const Route = createFileRoute('/login')({
   component: LoginPage,
+  head: () => ({
+    meta: [
+      { title: 'Log In or Sign Up — Flip the Contract' },
+      { name: 'description', content: 'Log in or create your Flip the Contract account to access wholesale real estate contracts, buyer lists, CRM, and 21 sections of premium investor tools.' },
+      { property: 'og:title', content: 'Log In or Sign Up | Flip the Contract' },
+      { property: 'og:description', content: 'Access your Flip the Contract account for wholesale contracts, buyer lists, and investor tools.' },
+      { property: 'og:type', content: 'website' },
+      { name: 'twitter:card', content: 'summary' },
+      { name: 'twitter:title', content: 'Log In | Flip the Contract' },
+      { name: 'twitter:description', content: 'Sign in to access wholesale real estate contracts, buyer lists, and investor tools.' },
+      { name: 'robots', content: 'noindex, follow' },
+    ],
+  }),
 })
 
 interface IdentityUser {

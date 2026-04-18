@@ -5,7 +5,12 @@ export const Route = createFileRoute('/privacy')({
   head: () => ({
     meta: [
       { title: 'Privacy Policy — Flip the Contract' },
-      { name: 'description', content: 'Privacy policy for Flip the Contract wholesale real estate platform.' },
+      { name: 'description', content: 'Read the Flip the Contract privacy policy to learn how we collect, use, and protect your data across our wholesale real estate platform.' },
+      { property: 'og:title', content: 'Privacy Policy | Flip the Contract' },
+      { property: 'og:description', content: 'How Flip the Contract collects, uses, and protects your data.' },
+      { property: 'og:type', content: 'website' },
+      { name: 'twitter:card', content: 'summary' },
+      { name: 'robots', content: 'index, follow' },
     ],
   }),
 })

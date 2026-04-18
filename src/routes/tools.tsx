@@ -12,6 +12,19 @@ import CalculatorHistory from '../components/sections/CalculatorHistory'
 
 export const Route = createFileRoute('/tools')({
   component: ToolsPage,
+  head: () => ({
+    meta: [
+      { title: 'Tools & Finance — ARV Calculators, Funding Sources & Coaching | Flip the Contract' },
+      { name: 'description', content: 'Wholesale real estate calculators (ARV, MAO, multi-family, strategy), transactional funding, hard money lenders, 1-on-1 coaching calls, and saved deal analyses — all in one place.' },
+      { name: 'keywords', content: 'ARV calculator, MAO calculator, multi-family calculator, transactional funding, hard money lenders, real estate coaching, investment strategy calculator, wholesale tools' },
+      { property: 'og:title', content: 'Tools & Finance — Calculators, Funding & Coaching | Flip the Contract' },
+      { property: 'og:description', content: 'ARV calculators, multi-family analyzers, transactional funding, hard money lenders, and 1-on-1 coaching for wholesale investors.' },
+      { property: 'og:type', content: 'website' },
+      { name: 'twitter:card', content: 'summary_large_image' },
+      { name: 'twitter:title', content: 'Tools & Finance | Flip the Contract' },
+      { name: 'twitter:description', content: 'Investment calculators, funding sources, and coaching calls for serious wholesale investors.' },
+    ],
+  }),
 })
 
 const TABS = [

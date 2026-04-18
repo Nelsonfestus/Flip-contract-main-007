@@ -27,6 +27,19 @@ export const Route = createFileRoute('/crm')({
     demo: search.demo === 'true' || search.demo === true,
     from: (search.from as string) || '/',
   }),
+  head: () => ({
+    meta: [
+      { title: 'CRM & Deal Pipeline — Leads, Offers & Activity Tracker | Flip the Contract' },
+      { name: 'description', content: 'Manage your wholesale real estate leads, offers, and deals in one place. Kanban pipeline, smart lead importer, deal tracker, activity feed, and AI-powered offer generator built for wholesalers.' },
+      { name: 'keywords', content: 'wholesale real estate CRM, deal pipeline, lead tracker, real estate kanban, offer generator, lead management, wholesale deal tracker' },
+      { property: 'og:title', content: 'CRM & Deal Pipeline | Flip the Contract' },
+      { property: 'og:description', content: 'Track leads, offers, and deals with a kanban pipeline, smart importer, and AI offer generator built for wholesale investors.' },
+      { property: 'og:type', content: 'website' },
+      { name: 'twitter:card', content: 'summary_large_image' },
+      { name: 'twitter:title', content: 'CRM & Deal Pipeline | Flip the Contract' },
+      { name: 'twitter:description', content: 'A wholesale real estate CRM with kanban pipeline, lead importer, and AI offer generator.' },
+    ],
+  }),
 })
 
 /* ------------------------------------------------------------------ */

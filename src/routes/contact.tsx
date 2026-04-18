@@ -7,7 +7,14 @@ export const Route = createFileRoute('/contact')({
   head: () => ({
     meta: [
       { title: 'Contact & Support — Flip the Contract' },
-      { name: 'description', content: 'Get in touch with the Flip the Contract team. Submit a support request, ask a question, or share feedback.' },
+      { name: 'description', content: 'Get in touch with the Flip the Contract team. Submit a support request, ask a billing or contract question, report a bug, or share product feedback.' },
+      { property: 'og:title', content: 'Contact & Support | Flip the Contract' },
+      { property: 'og:description', content: 'Reach the Flip the Contract team for support, billing, contract, and product questions.' },
+      { property: 'og:type', content: 'website' },
+      { name: 'twitter:card', content: 'summary' },
+      { name: 'twitter:title', content: 'Contact & Support | Flip the Contract' },
+      { name: 'twitter:description', content: 'Reach our team for support, billing, and contract questions.' },
+      { name: 'robots', content: 'index, follow' },
     ],
   }),
 })

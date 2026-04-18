@@ -5,7 +5,12 @@ export const Route = createFileRoute('/terms')({
   head: () => ({
     meta: [
       { title: 'Terms & Conditions — Flip the Contract' },
-      { name: 'description', content: 'Terms and conditions for using Flip the Contract wholesale real estate platform. Read our policies on subscriptions, refunds, lead data, and more.' },
+      { name: 'description', content: 'Terms and conditions for using Flip the Contract. Read our policies on subscriptions, refunds, lead data, acceptable use, and account responsibilities.' },
+      { property: 'og:title', content: 'Terms & Conditions | Flip the Contract' },
+      { property: 'og:description', content: 'Subscription, refund, and acceptable use policies for the Flip the Contract platform.' },
+      { property: 'og:type', content: 'website' },
+      { name: 'twitter:card', content: 'summary' },
+      { name: 'robots', content: 'index, follow' },
     ],
   }),
 })
