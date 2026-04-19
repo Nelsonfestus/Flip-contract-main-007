@@ -776,6 +776,7 @@ function HubPage() {
               </span>
             </div>
             <div className="footer-links-row" style={{ display: 'flex', gap: 20, alignItems: 'center', flexWrap: 'wrap' }}>
+              <Link to="/about" className="footer-link" style={{ textDecoration: 'none', padding: 0, minHeight: 'auto', fontSize: 13 }}>About</Link>
               <Link to="/getting-started" className="footer-link" style={{ textDecoration: 'none', padding: 0, minHeight: 'auto', fontSize: 13 }}>Getting Started</Link>
               <Link to="/contracts-legal" className="footer-link" style={{ textDecoration: 'none', padding: 0, minHeight: 'auto', fontSize: 13 }}>Contracts</Link>
               <Link to="/deals" className="footer-link" style={{ textDecoration: 'none', padding: 0, minHeight: 'auto', fontSize: 13 }}>Find Deals</Link>
