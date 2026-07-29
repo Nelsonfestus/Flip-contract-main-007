@@ -558,7 +558,7 @@ function CrmPage() {
       
       const grouped: PipelineData = {}
       PIPELINE_STAGES.forEach(s => grouped[s] = [])
-      data?.forEach(item => {
+      data?.forEach((item: any) => {
         if (item.pipeline_stage && grouped[item.pipeline_stage]) {
           grouped[item.pipeline_stage].push({
             id: item.id,
@@ -772,7 +772,7 @@ function CrmPage() {
       const { data, error } = await query
       if (error) throw error
       
-      setActivities((data || []).map(a => ({
+      setActivities((data || []).map((a: any) => ({
         id: a.id,
         type: a.type,
         subject: a.subject,
@@ -1072,7 +1072,7 @@ function CrmPage() {
       
       if (error) throw error
       
-      setScoreHistory((data || []).map(h => ({
+      setScoreHistory((data || []).map((h: any) => ({
         address: h.address,
         score: h.result,
         timestamp: h.created_at
@@ -1102,7 +1102,7 @@ function CrmPage() {
       const { data, error } = await query
       if (error) throw error
       
-      setItems((data || []).map(i => ({
+      setItems((data || []).map((i: any) => ({
         id: i.id,
         type: i.type,
         name: i.name,
@@ -1278,7 +1278,7 @@ function CrmPage() {
       
       if (error) throw error
       
-      setTasks((data || []).map(t => ({
+      setTasks((data || []).map((t: any) => ({
         id: t.id,
         title: t.title,
         description: t.description,
@@ -1398,7 +1398,7 @@ function CrmPage() {
       const { data, error } = await query
       if (error) throw error
       
-      setContacts((data || []).map(c => ({
+      setContacts((data || []).map((c: any) => ({
         id: c.id,
         name: c.name,
         email: c.email,
