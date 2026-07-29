@@ -238,7 +238,7 @@ function SettingsPage() {
               fontFamily: "'Bebas Neue', sans-serif", fontSize: 22, color: '#fff', fontWeight: 700,
               boxShadow: '0 4px 16px rgba(255,126,95,0.25)', flexShrink: 0,
             }}>
-              {(authUser.name || authUser.email || '?')[0].toUpperCase()}
+              {((authUser.user_metadata?.full_name || authUser.email || '?')[0]).toUpperCase()}
             </div>
             <div>
               <h1 style={{ fontFamily: "'Bebas Neue', sans-serif", fontSize: 28, color: '#f5f0eb', letterSpacing: '0.04em', margin: 0, lineHeight: 1.1 }}>
@@ -287,7 +287,7 @@ function SettingsPage() {
                   type="text"
                   value={newName}
                   onChange={e => setNewName(e.target.value)}
-                  placeholder={authUser.name || 'Enter your name'}
+                  placeholder={authUser.user_metadata?.full_name || 'Enter your name'}
                   style={{ ...inputStyle, flex: 1, minWidth: 180 }}
                   autoFocus
                 />
@@ -307,8 +307,8 @@ function SettingsPage() {
               </form>
             ) : (
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-                <span style={valueStyle}>{authUser.name || 'Not set'}</span>
-                <button onClick={() => { setEditingName(true); setNewName(authUser.name || '') }} style={{
+                <span style={valueStyle}>{authUser.user_metadata?.full_name || 'Not set'}</span>
+                <button onClick={() => { setEditingName(true); setNewName(authUser.user_metadata?.full_name || '') }} style={{
                   ...btnSmall, background: 'rgba(255,126,95,0.1)', color: '#ff7e5f',
                 }}>
                   Edit
@@ -347,7 +347,7 @@ function SettingsPage() {
             ) : (
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
                 <span style={valueStyle}>{authUser.email}</span>
-                <button onClick={() => { setEditingEmail(true); setNewEmail(authUser.email) }} style={{
+                <button onClick={() => { setEditingEmail(true); setNewEmail(authUser.email || '') }} style={{
                   ...btnSmall, background: 'rgba(255,126,95,0.1)', color: '#ff7e5f',
                 }}>
                   Edit
